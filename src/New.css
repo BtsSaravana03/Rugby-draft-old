@@ -1,0 +1,563 @@
+:root {
+  --swiper-theme-color: #ff0000;
+}
+
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url('../src/assets/fonts/Barlow-Medium.ttf') format('truetype');
+}
+body, html {
+  font-family: 'MyCustomFont';
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.container-fluid {
+  height: 100vh;
+  position: relative;
+}
+
+.row {
+  height: 100%;
+}
+
+.left-panel {
+  background-color: #f5f5f5;
+  height: 50vh;
+}
+
+.right-panel {
+  background-color: #990000;
+  color: white;
+  height: 50vh;
+  overflow-y: auto;
+}
+.select_team{
+  color: #990000;
+  font-weight: bold;
+  display: flex;   
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 20px;
+}
+
+/* For desktop screens, adjust heights */
+@media (min-width: 768px) {
+  .left-panel, .right-panel {
+      height: 100%;
+  }
+}
+
+.team-title {
+  font-weight: bold;
+  transform: skewX(-10deg);
+  text-transform: uppercase;
+}
+
+.coach-title {
+  font-weight: bold;
+  transform: skewX(-10deg);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  margin-top: 1rem;
+}
+
+/* Ball styling */
+.ball-container {
+  width: 300px;
+  height: 220px;
+  position: relative;
+  margin: 0 auto;
+  transform: scale(0.8);
+  position: relative;
+  display: flex; 
+  flex-wrap: wrap; 
+  align-items: center;
+  justify-content: center;
+  gap: 10px; 
+  flex-wrap: nowrap;
+   /* overflow-x: auto;  */
+  scrollbar-width: none;
+}
+
+
+
+
+
+
+
+/* .ball-container {
+  width: 300px;
+  height: 220px;
+  position: relative;
+  margin: 0 auto;
+  transform: scale(0.8);
+
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  overflow-x: hidden; 
+} */
+
+
+.rugby-ball {
+  border-radius: 50%;
+  position: absolute;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rugby-ball img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  
+  transition: inherit;
+}
+
+/* Falling animation */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(120px) rotate(180deg);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(140px) rotate(270deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(160px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.fall-animation {
+  animation: fall 1.2s ease-in forwards;
+}
+
+.ball_click {
+  display: block !important;
+}
+
+.d-none {
+  display: none !important;
+}
+
+
+.next-button {
+  background-color: #990000;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px;
+  font-weight: bold;
+  width: 100%;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+.shuffle-button {
+  background-color: white;
+  color: #990000;
+  border: 1px solid #990000;
+  border-radius: 4px;
+  font-weight: bold;
+  width: 100%;
+  text-transform: uppercase;
+  padding: 7px
+}
+
+.button-container {
+  width: 176px;
+  margin-top: 50px;
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 10px;
+  place-items: center;
+  padding: 10px;
+}
+.user_login{
+  position: absolute;
+    top: 1%;
+    font-weight: bold;
+    font-size: 25px;
+    color: #990000;
+    text-transform: uppercase;
+    right: 35%;
+    bottom: 0;
+    z-index: 1001 !important;
+   
+}
+/* For tablets */
+@media (min-width: 576px) {
+  .coach-grid {
+      grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* For desktop */
+@media (min-width: 992px) {
+  .coach-grid {
+      grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.coach-card {
+  background-color: #d5d5d5;
+  overflow: hidden;
+  width: 90%;
+  max-width: 250px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  z-index: 10;
+  position: relative;
+}
+
+.coach-team {
+  color: #980000;
+  font-weight: bold;
+  padding: 5px;
+  font-size: 16px;
+}
+
+.coach-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px;
+}
+
+.coach-img img {
+  width:125px;
+  height: auto;
+}
+
+.coach-name {
+  background-color: #ff0000;
+  color: white;
+  padding: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+.ball_click {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.ball_click:hover {
+  transform: scale(1.1);
+}
+.rugby-ball {
+  z-index: 8; /* Set a default higher z-index for all rugby balls */
+  
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.rugby-ball img {
+  position: relative; /* Ensure images maintain their relative stacking */
+}
+
+.rugby-ball.ball_click {
+  z-index: 20; /* Explicitly higher z-index for clickable balls */
+}
+
+.rugby-ball.bowl-front {
+  transform-origin: center;
+  transition-property: transform, opacity;
+  will-change: transform;
+  z-index: 10;
+}
+.ball-container:hover{
+  .bowl-front{
+      z-index: 0;
+  }
+}
+
+.sum{
+  border: none;
+  border-radius: 4px;
+  padding: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  z-index: 12;
+  width: 30% !important;
+  background-color: #d5d5d5;
+  color: #990000;
+}
+
+
+.LastColumn{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin-top: 5px
+}
+
+@media (min-width: 576px) {
+  .ball-container {
+      transform: scale(0.9);
+  }
+}
+
+@media (min-width: 992px) {
+  .ball-container {
+      transform: scale(1);
+  }
+}
+
+@media (max-height: 700px) {
+  .ball-container {
+      transform: scale(0.7);
+      margin-top: -20px;
+  }
+  
+  .button-container {
+      margin-top: -10px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .modal-dialog {
+    width: 95vw !important;
+    height: auto !important;
+    max-height: 80vh !important;
+  }
+  .modal-content {
+    height: auto !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+  }
+  .modal-body img {
+    max-height: 60vh !important;
+  }
+  .user_login{
+    
+      font-size: 18px;
+      margin-bottom: 10px;
+      
+     
+  }
+
+  .coach-image {
+    transition: opacity 0.5s ease-in-out, transform 3s ease-in-out;
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  
+  .fade-in {
+    opacity: 1 !important;
+    transform: scale(1);
+  }
+  
+  
+  
+}
+
+
+.swiper-horizontal > .swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal{
+  background-color: #faebd72e;
+
+}
+
+.swiper-pagination-bullet-active {
+  background: #ff0000;
+}
+
+.swiper-button-prev:after, .swiper-rtl .swiper-button-next:after {
+  content: 'prev';
+  color: red;
+}
+
+.swiper-button-next:after, .swiper-rtl .swiper-button-prev:after {
+  content: 'next';
+  color: red;
+}
+button:not(:disabled) {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+
+@media (max-width: 768px) {
+  #imageGalleryModal .modal-dialog {
+    min-height: 90vh;
+    margin: 5vh auto;
+  }
+  
+  #imageGalleryModal .swiper {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+/* Transparent Modal Background */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Remove Modal Header and Make Content Transparent */
+.modal-content {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  position: relative;
+  border: var(--bs-modal-border-width) solid rgb(0 0 0 / 0%);
+}
+
+/* Floating Close Button */
+.btn-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  z-index: 10;
+  background-color: white;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+/* Coach Card Styling */
+.coach-card {
+  background: #e5e5e5; /* Light gray background */
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease-in-out;
+  position: relative;
+  height: fit-content;
+}
+
+.coach-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Team Name */
+.coach-team {
+  font-size: 16px;
+  font-weight: bold;
+  color: #9b0000; /* Dark red */
+  text-align: left;
+  padding: 10px;
+}
+
+/* Coach Image */
+.coach-img img {
+  width: 72%;
+  height: 163px;
+  /* height: 180px; */
+  object-fit: contain;
+}
+
+/* Coach Name */
+.coach-name {
+  background: #d40000; /* Red bottom section */
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 516px) {
+  .hide-on-small-screen {
+    display: none;
+  }
+}
+
+/* .stamp {
+  position: absolute;
+  right: 14%;
+  bottom: 18%;
+  width: 100%;
+  display: none; 
+  transform: scale(0); 
+  opacity: 0; 
+  animation: none; 
+} */
+
+/* .stamp.show {
+  display: block; 
+  animation: throwBadge 1s ease-out forwards; 
+} */
+/* .coach-img img {
+  width: 100px !important;
+  height: auto;
+} */
+
+@keyframes throwBadge {
+  0% {
+      transform: translate(-200px, -200px) scale(0); /* Start far from its final position */
+      opacity: 0; /* Invisible */
+  }
+  70% {
+      transform: translate(10px, 10px) scale(1); /* Overshoot effect */
+      opacity: 1; /* Fully visible */
+  }
+  100% {
+      transform: translate(0, 0) scale(1); /* Final position */
+      opacity: 1; /* Fully visible */
+  }
+}
+
+
+/* Stamp scale animation */
+.stamp {
+  transform: scale(0);
+  transition: transform 0.5s ease-out;
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.stamp.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Thunder animation */
+.thunder_animation.animating-thunder {
+  animation: thunderEffect 3s;
+}
+
+@keyframes thunderEffect {
+  0% { opacity: 1; filter: brightness(100%); }
+  50% { opacity: 0.3; filter: brightness(150%); }
+  100% { opacity: 1; filter: brightness(100%); }
+}
+
+.modal{
+  --bs-modal-border-color: rgb(0 0 0 / 0%);
+}
+
+
+.animating .rugby-ball {
+  overflow: visible;
+  pointer-events: none;
+}
+
+@keyframes crazyJump {
+  0% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-200px) rotate(180deg); }
+  60% { transform: translateY(50px) rotate(720deg); }
+  100% { transform: translateY(0) rotate(1440deg); }
+}
+
+.crazy-animation {
+  animation: crazyJump 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
